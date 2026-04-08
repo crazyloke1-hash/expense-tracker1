@@ -1,0 +1,15 @@
+.git
+.gitignore
+.env
+.vscode
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+data.txt
+data-v2
+data-v3
+*.md
+.DS_Store
+node_modules

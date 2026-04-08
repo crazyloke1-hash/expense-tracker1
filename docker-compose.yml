@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  expense-tracker-v1:
+    build:
+      context: .
+      dockerfile: Dockerfile.v1
+    ports:
+      - "8001:8000"
+    environment:
+      - APP_VERSION=v1
+    container_name: expense-tracker-v1
+
+  expense-tracker-v2:
+    build:
+      context: .
+      dockerfile: Dockerfile.v2
+    ports:
+      - "8002:8000"
+    volumes:
+      - ./data-v2:/app/data
+    environment:
+      - APP_VERSION=v2
+    container_name: expense-tracker-v2
+
+  expense-tracker-v3:
+    build:
+      context: .
+      dockerfile: Dockerfile.v3
+    ports:
+      - "8003:8000"
+    volumes:
+      - ./data-v3:/app/data
+    environment:
+      - APP_VERSION=v3
+    container_name: expense-tracker-v3
+
+volumes:
+  data-v2:
+  data-v3:

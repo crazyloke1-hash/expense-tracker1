@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: expense-tracker-v3
+  namespace: expense-tracker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: expense-tracker
+      version: v3
+  template:
+    metadata:
+      labels:
+        app: expense-tracker
+        version: v3
+    spec:
+      containers:
+      - name: expense-tracker-v3
+        image: crazyloke1-hash/expense-tracker:v3
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8000
+        env:
+        - name: APP_VERSION
+          value: "v3"
+        volumeMounts:
+        - name: data-volume
+          mountPath: /app/data
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "500m"
+      volumes:
+      - name: data-volume
+        emptyDir: {}
