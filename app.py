@@ -8,6 +8,8 @@ while True:
         name = input("Enter expense name: ")
         amount = float(input("Enter amount: "))
         expenses.append((name, amount))
+        with open("data.txt", "a") as f:
+            f.write(name + "," + str(amount) + "\n")
         print("Added successfully!")
 
     elif ch == '2':
